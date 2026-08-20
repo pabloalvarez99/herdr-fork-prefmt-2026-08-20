@@ -88,6 +88,13 @@ impl App {
             return None;
         }
 
+        if self.state.mode == Mode::Terminal && is_modal_paste_shortcut(&key_event) {
+            if let Some(text) = crate::platform::read_clipboard_text() {
+                self.handle_paste(text).await;
+            }
+            return None;
+        }
+
         match self.state.mode {
             Mode::Terminal => return self.handle_terminal_key(key).await,
             Mode::Prefix => self.handle_prefix_key(key),

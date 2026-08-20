@@ -1266,6 +1266,18 @@ impl App {
                     leave_modal(&mut self.state);
                 }
             }
+            (ContextMenuKind::Pane { ws_idx, pane_id, .. }, Some("Paste")) => {
+                self.focus_pane_internal_via_api(ws_idx, pane_id);
+                if let Some(text) = crate::platform::read_clipboard_text() {
+                    if let Some(rt) = self
+                        .state
+                        .focused_runtime_in_workspace(&self.terminal_runtimes, ws_idx)
+                    {
+                        let _ = rt.try_send_paste(text);
+                    }
+                }
+                self.state.mode = Mode::Terminal;
+            }
             (ContextMenuKind::Pane { pane_id, .. }, Some("Rename pane")) => {
                 open_rename_pane(&mut self.state, pane_id);
             }

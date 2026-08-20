@@ -1279,6 +1279,7 @@ impl ContextMenuState {
                 source_pane_id: Some(_),
                 ..
             } => &[
+                "Paste",
                 "Rename pane",
                 "Clear pane name",
                 "Swap with focused pane",
@@ -1292,6 +1293,7 @@ impl ContextMenuState {
                 source_pane_id: Some(_),
                 ..
             } => &[
+                "Paste",
                 "Rename pane",
                 "Swap with focused pane",
                 "Split right",
@@ -1304,6 +1306,7 @@ impl ContextMenuState {
                 source_pane_id: None,
                 ..
             } => &[
+                "Paste",
                 "Rename pane",
                 "Clear pane name",
                 "Split right",
@@ -1316,6 +1319,7 @@ impl ContextMenuState {
                 source_pane_id: None,
                 ..
             } => &[
+                "Paste",
                 "Rename pane",
                 "Split right",
                 "Split down",
